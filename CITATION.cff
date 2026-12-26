@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the version of the supplement used."
+title: "Recovering a tile from three prescribed trihex rings"
+type: dataset
+authors:
+  - family-names: Benyovszky
+    given-names: Máté
+    orcid: "https://orcid.org/0009-0001-5301-6140"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: CC-BY-4.0
+keywords:
+  - polyhex
+  - isohedral tiling
+  - Heesch number
+  - computer-assisted proof
+  - Lean

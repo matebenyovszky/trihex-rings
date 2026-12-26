@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,xurl,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={M\'at\'e Benyovszky},pdftitle={Recovering a tile from three prescribed trihex rings}}
+\definecolor{blue}{HTML}{143F59}
+\definecolor{accent}{HTML}{A14528}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.09}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\hd}[1]{\par\medskip\noindent\textcolor{blue}{\textbf{#1}}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\hh}{H[B]}
+\newcommand{\link}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<-> "[lmroman10-bold.otf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{lmr}{m}{n}{<-> "[lmroman10-regular.otf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<-> "[lmroman10-italic.otf]:mapping=tex-text"}{}
+\begin{document}
+\pagestyle{plain}
+\noindent\textcolor{accent}{\small\bfseries DISCRETE GEOMETRY}\hfill
+{\small Preprint, version 1.0.0 \enspace $\cdot$ \enspace 26 December 2026}
+\par\smallskip\hrule
+\vspace{12pt}
+\noindent{\color{blue}\bfseries\fontsize{17}{20}\selectfont Recovering a tile from three\\[3pt]prescribed trihex rings\par}
+\vspace{8pt}
+\noindent\textbf{M\'at\'e Benyovszky}\hfill
+\link{https://orcid.org/0009-0001-5301-6140}{\small ORCID 0009-0001-5301-6140}
+\par\medskip
+\noindent\textbf{Abstract.}
+We fix the motions of a finite patch and ask which planar sets can occupy it.
+For one system of 23 relative motions of a marked trihex, every admissible
+three-ring patch forces an unknown compact tile in a twelve-cell support
+to tile the plane by a common lattice. The closure of its interior is a union
+of three translates of one sixfold-symmetric fundamental cell. For regular
+closed tiles with connected nonempty interior we obtain an exact dichotomy.
+In 573 of the 686 rooted arrangements a reflected copy forces the original
+trihex. The other 113, which use only orientation-preserving copies, admit a common continuum of pairwise noncongruent
+tiles. No member can be placed inside another by a Euclidean isometry
+unless their parameters agree. All numbered statements and the arrangement counts are proved in Lean 4, where the
+finite classification relies on native evaluation.
+\begin{center}
+\XeTeXpdffile "rings.pdf" width .98\linewidth
+\end{center}
+\noindent{\small\textbf{Figure 1.} The dark cells in A form the reference tile. B and C show
+two actual marked layouts. Orange marks reflected copies. Blue shades indicate
+the centre and successive rings among the orientation-preserving copies.}\par
+\hd{Why ask the inverse question?}
+A finite table of allowed contacts can impose restrictions that a geometric
+boundary cannot reproduce. Even when a table permits a deep patch, a
+physical realization may tile the whole plane by other motions. This distinction
+matters in searches for finite Heesch number, where a tiling of the plane
+disqualifies the tile. The theorem below gives a test case in which every
+realization in the prescribed support is disqualified after just three rings.
+\par
+The decisive step is to sample the unknown set in twelve cells and twelve
+orientations. A finite calculation forces all six rotated samples to use a
+single offset. A reflected placement ties the other six samples to that same
+offset. Connectedness then converts a discrete restriction into a geometric
+one, without assuming that the unknown boundary is polygonal.
+\clearpage
+\section{The prescribed system and its classification}
+Use the basis $e_1=(1,0)$ and $e_2=(1/2,\sqrt3/2)$ of the Euclidean plane.
+All pairs below are coordinates in this basis. Let $H$ be the closed Voronoi
+hexagon of the origin in $\Z^2$. Thus
+\[
+ H=\{(x,y):\max(|2x+y|,|x+2y|,|x-y|)\le1\}.
+\]
+Write $J=\Int H$, $H[A]=\bigcup_{a\in A}(a+H)$ and
+$B=\{(0,0),(1,0),(0,1)\}$. Let $V$ consist of zero and the six unit
+lattice vectors. Then $W=B+V$ has twelve elements. The reference trihex
+is $\hh$.
+\par
+A pose $(g,a,b)$ sends $x$ to $(a,b)+G_g x$. With $R(x,y)=(-y,x+y)$
+and $M(x,y)=(y,x)$, put $G_g=R^g$ for $0\le g<6$ and
+$G_g=R^{g-6}M$ for $6\le g<12$. The dictionary consists of the following
+23 poses and their inverses.
+\[
+\begin{array}{rrrrr}
+(1,-1,1)&(7,-1,0)&(0,-2,1)&(1,-1,0)&(2,0,2)\\
+(3,-1,0)&(8,-1,0)&(10,-1,0)&(1,-1,-1)&(2,0,-1)\\
+(6,-1,-1)&(1,0,2)&(3,1,-1)&(0,0,-2)&(1,1,-2)\\
+(7,0,-2)&(6,1,-2)&(7,2,-2)&(3,2,1)&(9,0,3)\\
+(2,2,1)&(0,-2,2)&(1,3,-2)&&
+\end{array}
+\]
+Start with the identity as ring zero. Each new ring consists of poses obtained
+by composing a pose of the preceding ring on the right with a dictionary
+entry. The sets $pB$ are disjoint. Whenever $pB$ and $qB$ are adjacent,
+$p^{-1}q$ must be in the dictionary, including within a ring. Every new
+copy must occupy a frontier cell and every frontier cell must be occupied.
+Here the frontier consists of all unoccupied unit neighbours of the patch.
+We retain frames even when two frames give the same unmarked tile.
+\par
+Let $P_j$ be the cumulative pose set through ring $j$ and
+$U_j(S)=\bigcup_{p\in P_j}pS$. A \emph{realization} is compact
+$S\subset H[W]$ with nonempty interior, pairwise disjoint interiors of
+$pS$ for $p\in P_3$, and $U_2(S)\subset\Int U_3(S)$.
+\begin{thm}\label{main}
+For every such patch and realization, $S$ tiles by the lattice
+$\Lambda=\{(a,b)\in\Z^2:a-b\equiv0\pmod3\}$. Moreover
+\[
+ \cl(\Int S)=\bigcup_{b\in B}(b+F)
+\]
+for a compact $F$ with $RF=F$ whose integer translates tile the plane.
+If $\Int S$ is connected and a reflected pose occurs then
+$\cl(\Int S)=\hh$. For regular closed realizations with connected interior,
+a set different from $\hh$ in the fixed coordinates exists exactly when
+every pose preserves orientation.
+\end{thm}
+Here tiling means coverage and disjoint interiors. Regular closed means
+$S=\cl(\Int S)$. We make no minimality claim for the number of rings.
+\clearpage
+\section{Recovering an occupancy profile}
+\hd{A protected part of the patch.}
+Write $P=P_3$. Form the set of centres in $\bigcup_{p\in P}pW$ and
+remove the union of the $pW$ over third-ring poses. In the remaining set
+take the unit-step component $C$ containing zero. The finite check below
+verifies that zero remains and that for each $w\in W$ there is some
+$p\in P$ with $pw\in C$.
+
+Let $A$ consist of the open cells at $C$ and the relative interiors of
+their shared edges. It is connected and misses every third-ring image
+of $H[W]$. An interior point of $S$ off the grid lines belongs to an
+open cell at some $w\in W$, so some image of it lies in $A$. Within $A$
+the patch is relatively closed by compactness. Every covered point of
+$A$ belongs to $U_2(S)$, making the patch relatively open there by
+nesting. Thus $A\subset U_3(S)$.
+
+\hd{The finite test.}
+Choose $x\in J$ off the preimages of $\partial S$ under all 144 maps
+$a=(g,w)$ with $w\in W$. These samples are dense in $J$ since the
+boundary of a closed set is nowhere dense. Put $f_x(a)=1$ if $ax\in S$
+and zero otherwise. Membership at a sample implies interior membership.
+
+For each isometry $z=pa$ arising from $p\in P$ and a column $a$,
+form the row of all columns $a'$ such that $z=p'a'$ for some $p'\in P$.
+No two columns of the row can be occupied, since their two distinct
+copies would contain $zx$ in both interiors. If $z0\in C$ the row must
+be occupied. Indeed $zx\in A$, and any covering preimage lies in an
+open cell whose centre is in $W$. Every orientation at a centre in $C$
+occurs in this construction, by the definition of $C$.
+\begin{lem}[Finite profile]\label{profile}
+There is a set $X\subset J$ whose integer translates have dense union, such
+that for every $x\in X$ there are $u_+,u_-\in V$ with the following property. For
+every $a\in\Z^2$ and each $g$, with sign $\sigma=\det G_g$,
+\[
+ a+G_g(x+u_\sigma)\in\Int S\quad\Longleftrightarrow\quad a\in B.
+\]
+If any prescribed pose reverses orientation, $u_+=u_-$.
+\end{lem}
+\begin{proof}
+Let $X$ consist of the generic points $x$ above.
+The finite verification in Section~\ref{verification} gives the occupied
+centres in orientation $g$ as exactly $B+G_g u_\sigma$. All these centres
+belong to $W$. No centre outside $W$ can contribute, since the sample
+lies in an open cell. Translating the index gives the displayed equivalence.
+\end{proof}
+The offsets depend on the sample. The finite calculation makes no
+assumption that arbitrary pointwise choices fit together to make a tile.
+\clearpage
+\section{From occupancy to the plane}
+\hd{The translation lattice.}
+Fix $x\in X$, and call the points of $X$ generic. The centres $b+u_+$ for $b\in B$ represent the
+three residue classes of $a_1-a_2$ modulo three exactly once. Hence
+$x+z$, for every $z\in\Z^2$, lies in precisely one translate of $S$ by
+$\Lambda$. Indeed the preimage centre must belong to $B+u_+$ and
+be congruent to $z$ modulo $\Lambda$. These test points are dense in
+the plane. The family of translates is locally finite by compactness, so
+its union is closed and covers the plane. An overlap of interiors would
+contain a test point.
+
+\hd{The fundamental cell.}
+Let $E$ consist of all $q$ such that
+\[
+  z+R^j q\in\Int S\quad\Longleftrightarrow\quad z\in B
+  \qquad (z\in\Z^2,\ 0\le j<6).
+\]
+Then $RE=E$, $E\subset\Int S$, and $F=\cl E$ is compact.
+By Lemma~\ref{profile}, $x+u_+\in E$ for every generic $x$.
+Thus the lattice translates of $E$ have dense union. If $v\in F$ and
+$b+v\in\Int S$ for a lattice vector $b$, openness and approximation
+by $E$ imply $b\in B$.
+
+Suppose $q\in E$ and $z+q=w+v$, with $z,w\in\Z^2$ and $v\in F$.
+For each $b\in B$ the point $b+q=(b+w-z)+v$ lies in $\Int S$.
+Hence $B+(w-z)\subset B$, forcing $w=z$ by finiteness. The preceding
+density and local finiteness argument now shows that $F+\Z^2$ tiles.
+Each $b+F$ lies in $\cl(\Int S)$. Conversely every generic point
+$x+z\in\Int S$ belongs to some $b+E$, since $z\in B+u_+$.
+Taking closures proves the factorization.
+
+\hd{Reflection and connectedness.}
+In the reflected case put $q=x+u_+=x+u_-$. The profile law holds
+with this same $q$ for every linear symmetry of the hexagon.
+For a unit lattice direction $n$ write $L(v)=2\langle n,v\rangle$
+in Euclidean coordinates and choose $b\in B$ maximizing $L$, say
+$L(b)=m$. Let $D v=v-L(v)n$ and $r(v)=Dv+(m+1)n$.
+The latter is the lattice-preserving reflection in $L=m+1$.
+
+That line misses $\Int S$. Otherwise a small ball centred on the
+line lies in $\Int S$. By density it contains $z+q$ for some generic
+sample and lattice vector $z$. Its reflection $r(z)+Dq$ lies in the same
+ball, forcing both $z,r(z)\in B$, impossible since
+$L(r(z))=2(m+1)-L(z)\ge m+2$.
+
+Now $b+q$ and $b+Dq$ are interior points with projections
+$m\pm L(q)$. Connectedness forces $|L(q)|<1$. Using the three facet
+directions gives $q\in J$. Since $x\in J$, disjointness of open cells
+forces $u_+=0$. The interiors agree on a dense set of generic samples
+and their lattice translates. Taking closures gives $\cl(\Int S)=\hh$.
+\clearpage
+\linespread{1.0}\selectfont
+\section{A common continuum of realizations}
+The following deformation proves the converse of Theorem~\ref{main}.
+Write $d_H$ for Hausdorff distance in the Euclidean plane.
+\begin{prop}\label{deform}
+For the 113 orientation-preserving arrangements there is a single
+continuous family $(S_t)_{0\le t\le 1/100}$ of realizations by topological
+disks. No two members are congruent, even allowing reflections. In the
+fixed frame we have
+\[
+  (\sqrt3-1)|t-s|/16\ \le\ d_H(S_t,S_s)\ \le\ 4|t-s|.
+\]
+\end{prop}
+\begin{proof}
+Put $f(s)=\sin(2\pi s)$ and set
+\[
+ D(x,y)=\bigl(f(y)+f(x+y),-f(x)-f(x+y)\bigr),\quad
+ T_t(p)=p+tD(p).
+\]
+The field is integer-periodic and satisfies $D(Rp)=RD(p)$ by
+oddness. Thus $T_t$ commutes with every orientation-preserving pose.
+In the maximum norm its perturbation has Lipschitz constant at most
+$1/4$. For each target $q$, contraction of $p\mapsto q-tD(p)$
+gives a unique inverse image, and the lower Lipschitz bound on $T_t$
+makes the inverse continuous.
+
+Set $S_t=T_t(\hh)$. The trihex is a closed topological disk, as the
+three hexagons meet around a common vertex and their exterior edges
+form a simple polygon. The homeomorphism preserves this property,
+regular closedness and connectedness of the interior. Uniform continuity
+in $t$ on the compact trihex gives continuity in Hausdorff distance.
+
+For $p\in H$ each of $x,y,x+y$ has magnitude at most $2/3$.
+The displacement changes each by at most $4t$. If $T_t(p)\in z+H$,
+each of the corresponding three integer coordinates of $z$ has magnitude
+at most $4/3+4t<2$. Thus $z\in V$. Periodicity gives $S_t\subset H[W]$.
+For the original tile, the grid conditions give disjoint interiors and
+interior nesting, since every edge and vertex of an inner cell has all
+its incident cells present. Commutation with the poses transports both
+properties to $S_t$.
+
+Noncongruence follows from Theorem~\ref{contain}, whose proof does not use it.
+On the outer edge $2x+y=3$ the point
+$p=(1+5/12,1/6)$ satisfies
+\[
+ D(p)=\bigl((\sqrt3-1)/2,0\bigr).
+\]
+For separation let $s<t$, $d=(\sqrt3-1)(t-s)/2$ and $q\in\hh$. In axial
+maximum norm put $u=\|q-p\|_\infty$, $e=\|T_s(q)-T_t(p)\|_\infty$.
+Since $sD$ is $1/4$-Lipschitz, $3u/4\le e+d$. The functional
+$N(x,y)=2x+y$ has norm three and is maximal on $\hh$ at $p$.
+Applying it to $T_t(p)-T_s(q)$ gives
+\[
+ 2d\le 3e+3u/4\le 4e+d.
+\]
+Thus every point of $S_s$ is at least $d/4$ from $T_t(p)$ in this norm.
+Matching equal preimages gives the upper bound $2(t-s)$ since
+$\|D\|_\infty\le 2$. The two norms differ by at most a factor of two
+in either direction, giving the stated Euclidean bounds.
+\end{proof}
+\clearpage
+\linespread{1.09}\selectfont
+\section{Containment and symmetry}
+The noncongruence statement has a stronger form. Write
+$c=(1/3,1/3)$ and let $\rho(x,y)=(1-x-y,x)$ denote rotation about $c$
+through $120^\circ$.
+\begin{thm}\label{contain}
+If a Euclidean isometry $e$ satisfies $eS_t\subseteq S_s$, then $s=t$.
+When $s+t>0$ the inclusion holds precisely for $s=t$ and
+$e\in\{1,\rho,\rho^2\}$.
+\end{thm}
+\begin{proof}
+The map $\rho$ commutes with the deformation and cycles the three cells.
+Set $v=(-1/3,-1/3)$ and $Q(x,y)=\|x-y\|_2^2$ in the Euclidean metric.
+The disk about $c$ of radius $2/\sqrt3$ meets $S_t$ on its circle exactly
+at $v,\rho v,\rho^2v$ and contains $S_t$.
+
+To check this, take $x\in H$ other than $v$, and put $l=x_1+x_2+2/3$.
+The inequalities for $H$ give $0<l\le4/3$, $|x_1-x_2|\le3l$ and
+$\|x-v\|_\infty\le2l$. Put $y=T_t(x)$, $a=y_1+y_2+2/3$, $b=y_1-y_2$.
+Cancellation gives $|a-l|=t|f(x_2)-f(x_1)|\le l/4$. The perturbation
+vanishes at $v$, has maximum norm at most $1/50$ and is $1/4$-Lipschitz
+in that norm. Hence $0<a\le7/5$ and $|b|\le\min(21/20,4l)$.
+It follows that
+\[
+ 4Q(y,c)-16/3=3a^2-8a+b^2<0.
+\]
+For $a\le2/3$ use $b^2\le(21/20)(16/3)a$, and otherwise use
+$b^2\le(21/20)^2$. Rotating proves the disk assertion.
+
+The squared distances from $z$ to the three contacts sum to $4+3Q(z,c)$.
+Applying this to $z=e^{-1}c$ gives $ec=c$. After a power of $\rho$ on
+the target, $e$ fixes $v$ too. The normalized map is the identity or $M$,
+reflection in the line through $c$ and $v$. Since $MT_t=T_{-t}M$ and
+$M\hh=\hh$, inclusion reduces to $T_r(\hh)\subseteq T_s(\hh)$
+with $r=t$ or $r=-t$. The same formula defines $T_r$ for signed $r$.
+
+Use the points $p$ of Section 4 and $p'=(3,0)-p$. Both maximize $N$
+on $\hh$, with $D(p)=(k,0)$ and $D(p')=(-k,0)$, $k=(\sqrt3-1)/2$.
+If $r\ne s$, take $w=p$ for $r>s$ and $w=p'$ otherwise. Then
+$T_r(w)=T_s(w)+(d,0)$ for $d=k|r-s|>0$. If this were $T_s(x)$ for
+$x\in\hh$, we would have $3\|x-w\|_\infty/4\le d$. But maximality gives
+$2d=N(T_s(x)-T_s(w))\le3\|x-w\|_\infty/4$, a contradiction.
+Thus $r=s$. A reflected inclusion requires $s=t=0$. Conversely all
+three rotations work at equal parameters.
+\end{proof}
+\clearpage
+\section{Finite verification and reproduction}\label{verification}
+\hd{Enumeration.}
+Starting from the identity, generate candidate copies from the preceding
+ring, discard incompatible poses and select a frontier cell with fewest
+remaining owners. Branch on the owner and delete incompatible candidates.
+The selected copy removes all its occupied cells from the frontier.
+Every legal extension chooses one of the tested owners and every new
+copy must cover some original frontier cell. This gives a complete
+recursion. Canonical sorting removes ordering multiplicity.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Number of rings & 1 & 2 & 3\\
+\midrule
+Distinct rooted arrangements & 58 & 436 & 686\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 58 first rings, 15 occur in the three-ring list. In increasing order the
+numbers of completions of those 15 are
+\[
+ 1,3,5,6,8,12,12,22,28,32,36,50,106,176,189.
+\]
+The Lean theorem \texttt{D41.counts} states these numbers for the definition
+of a ring in Section 1, not only for the output of the search.
+\hd{Profile verification.}
+For each of the 686 inputs the set $C$ and its two required properties are
+checked. The proof groups the inputs by first ring, checks common rows and
+conflicts against each input and verifies the offset restriction for each
+group. In the reflected case an additional pair of copies per arrangement
+excludes all 42 unequal ordered offsets.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Poses in the patch & Arrangements & Offset choices per sample\\
+\midrule
+At least one reflection & 573 & 7\\
+Only orientation-preserving & 113 & 49\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts the choices of $(u_+,u_-)$ that Lemma~\ref{profile} leaves.
+Two separate Python programs repeat the enumeration and the profile search
+as a cross-check. No statement here relies on them.
+\par
+\begingroup\raggedright\hd{Verification boundary.}
+The accompanying 47 modules use Lean 4.33.1 and Mathlib revision
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}. The correspondence is as follows.
+\par\smallskip
+{\small\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean theorem\\
+\midrule
+Theorem~\ref{main}, lattice & \texttt{Declarative.lattice}\\
+Theorem~\ref{main}, fundamental cell & \texttt{Declarative.factorization}\\
+Theorem~\ref{main}, reflected case & \texttt{Declarative.rigidity}\\
+Theorem~\ref{main}, equivalence & \texttt{D30.dichotomy}\\
+Lemma~\ref{profile} & \texttt{Declarative.profiles}\\
+Proposition~\ref{deform}, family and bounds & \texttt{D39.family113}, \texttt{D39.family}, \texttt{D39.euclidean}\\
+Proposition~\ref{deform}, disks and noncongruence & \texttt{D41.disk}, \texttt{D40.iff\_congruent}\\
+Theorem~\ref{contain} & \texttt{D40.containment}, \texttt{D40.characterization}\\
+Counts in this section and the 573 and 113 & \texttt{D41.counts}, \texttt{D41.continuations}\\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+All use the three standard Lean axioms. The finite classification also uses
+native evaluations, which belong to the trusted computation.
+The theorems \texttt{D39.euclidean}, \texttt{D40.containment},
+\texttt{D40.characterization} and \texttt{D41.disk} use none.
+The prose proofs explain the argument. Lean checks the statements,
+not the wording of the paper.
+The modules, certificates, enumerations and the replay command are in the
+supplement deposited on Zenodo together with this paper.\par\endgroup
+\clearpage
+\linespread{1.0}\selectfont
+\section{Scope and related work}
+\setlength{\parskip}{2pt}
+Mann and Thomas~\cite{MT} study edge-marked polyforms. Our dictionary
+selects a reference patch. The replacement tile is unmarked and may
+use different contacts in its translation tiling.
+
+Local criteria for isohedral tilings of a given tile appear in~\cite{DoS,DM,K},
+and for monotypic tilings in~\cite{DS}.
+Dolbilin~\cite[Theorem 3.4, pp.~48--49]{D} obtains a unique isohedral
+extension for a given convex polyhedron under corona symmetry stabilization
+and agreement across facets. A surrounding of a polyomino by translates
+extends to a lattice tiling by a result of Beauquier and Nivat, as reported
+by Winslow~\cite[p.~6]{W}.
+
+A closer inverse question occurs in Dolbilin~\cite[Proposition 7.4, p.~57]{D}.
+A point and its cluster of adjacent points determine its Voronoi domain.
+We prescribe motions and impose no Voronoi condition on the unknown
+compact set. We obtain a common translation lattice, possibly
+using different contacts, and identify precisely when reflection forces
+the reference trihex under the stated regularity assumptions.
+
+Straight edges on mirror lines are classical in isohedral tilings~\cite{KI}.
+The issue here is what a finite set of poses forces before any global
+symmetry is assumed. Kenyon~\cite{Ke} uses rigidity in a different sense, for tilings around a disk by
+translates of given tiles. Escherization~\cite{KS} constructs tiles under symmetry constraints.
+Chen et al.~\cite{C} seek prototiles for a prescribed finite domain.
+Modifying the edges of a tile whose copies are never reflected is a familiar
+device. For example, it turns a polygon into the chiral aperiodic
+Spectres~\cite{SMKG}. We claim no novelty for that principle.
+Our deformation is useful here because the same map commutes with
+every direct motion of the grid. The deformation does not extend the rigidity conclusion beyond the
+specified dictionary.
+
+The dictionary arose in a search for Heesch patches. We know of no earlier
+theorem that recovers an unknown tile from the poses of a finite patch, but
+our literature search was limited. We claim neither priority nor a new
+finite Heesch record.
+
+\hd{Research contributions and disclosure.}
+This paper is a by-product of an experiment in AI-led research, directed by
+M\'at\'e Benyovszky, who is not a mathematician. It is released as is.
+The author has not personally verified the proofs or computations.
+OpenAI Codex agents (Astra) developed
+the proofs, software, formalization and manuscript. Anthropic Claude agents
+(Opus 5.6) contributed to the marked model, identified the stronger occupancy
+profile, added the last Lean modules and checked the written proofs.
+The mathematical statements rest on the Lean proofs listed in
+Section~\ref{verification}. There has been no external peer review.
+\begin{thebibliography}{99}
+\bibitem{C} R. Chen, X. Ma, P. Tewari, C.-W. Fu and P. Song,
+\link{https://sutd-cgl.github.io/supp/Publication/projects/2025-SIGAsia-InverseTiling/index.html}{Inverse tiling of 2D finite domains},
+SIGGRAPH Asia 2025 Conference Papers (2025).
+\bibitem{D} N. P. Dolbilin,
+\link{https://doi.org/10.1016/S0012-365X(99)00385-4}{The extension theorem},
+Discrete Math. \textbf{221} (2000), 43--59.
+\bibitem{DM} N. P. Dolbilin and V. S. Makarov,
+\link{https://www.mathnet.ru/eng/tm365}{Extension theorem in the theory of isohedral tilings and its applications},
+Proc. Steklov Inst. Math. \textbf{239} (2002), 136--158.
+\bibitem{DoS} N. Dolbilin and D. Schattschneider,
+The local theorem for tilings,
+in \emph{Quasicrystals and Discrete Geometry} (J. Patera, ed.),
+Fields Inst. Monogr. \textbf{10}, Amer. Math. Soc. (1998), 193--199.
+\bibitem{DS} N. Dolbilin and E. Schulte,
+\link{https://doi.org/10.37236/1864}{The local theorem for monotypic tilings},
+Electron. J. Combin. \textbf{11} (2004), R7.
+\bibitem{K} C. S. Kaplan,
+\link{https://doi.org/10.4204/EPTCS.403.25}{Detecting isohedral polyforms with a SAT solver},
+EPTCS \textbf{403} (2024), 118--122.
+\bibitem{KI} C. S. Kaplan and D. Schattschneider,
+\link{https://isohedral.ca/isohedral-tiles-tilings-and-notations/}{Isohedral tiles, tilings, and notations} (2025).
+\bibitem{KS} C. S. Kaplan and D. H. Salesin,
+\link{https://doi.org/10.1145/344779.345022}{Escherization},
+Proceedings of SIGGRAPH (2000), 499--510.
+\bibitem{Ke} R. Kenyon,
+\link{https://doi.org/10.1007/BF01231905}{Rigidity of planar tilings},
+Invent. Math. \textbf{107} (1992), 637--651.
+\bibitem{MT} C. Mann and B. Thomas,
+\link{https://doi.org/10.1080/10586458.2015.1096867}{Heesch numbers of edge-marked polyforms},
+Experiment. Math. \textbf{25} (2016), 281--294.
+\bibitem{SMKG} D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss,
+\link{https://arxiv.org/abs/2305.17743}{A chiral aperiodic monotile},
+Comb. Theory \textbf{4}(2) (2024), \#13.
+\bibitem{W} A. Winslow,
+\link{https://arxiv.org/abs/1504.07883v2}{An optimal algorithm for tiling the plane with a translated polyomino},
+arXiv:1504.07883v2 (2015).
+\end{thebibliography}
+\end{document}
